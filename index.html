@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Planner</span>
+      </div>
+
+      <nav class="nav-list">
+        <a href="#today" class="nav-item" data-nav="today">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <path d="M10 6v4l2.5 1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Today</span>
+        </a>
+        <a href="#tasks" class="nav-item" data-nav="tasks">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="13" height="13" rx="3" />
+            <path d="M7 10l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Tasks</span>
+        </a>
+        <a href="#habits" class="nav-item" data-nav="habits">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M15.5 7.5A6 6 0 0 0 5.3 6.2M4.5 12.5a6 6 0 0 0 10.2 1.3" stroke-linecap="round" />
+            <path d="M15.5 4v3.5H12M4.5 16v-3.5H8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Habits</span>
+        </a>
+        <a href="#goals" class="nav-item" data-nav="goals">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="10" cy="10" r="7" />
+            <circle cx="10" cy="10" r="3.5" />
+            <circle cx="10" cy="10" r="1" fill="currentColor" />
+          </svg>
+          <span>Goals</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" id="btn-open-settings" class="settings-btn" title="Data &amp; Backup">
+          <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="10" cy="10" r="2.75" />
+            <path d="M10 2.75v1.5M10 15.75v1.5M2.75 10h1.5M15.75 10h1.5M4.88 4.88l1.06 1.06M14.06 14.06l1.06 1.06M15.12 4.88l-1.06 1.06M5.94 14.06l-1.06 1.06" stroke-linecap="round" />
+          </svg>
+          <span>Data &amp; Backup</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div id="view-root" class="view-container"></div>
+    </main>
+  </div>
+
+  <!-- Mobile bottom tab bar -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="#today" class="bottom-nav-item" data-nav="today">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" />
+        <path d="M10 6v4l2.5 1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Today</span>
+    </a>
+    <a href="#tasks" class="bottom-nav-item" data-nav="tasks">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="13" height="13" rx="3" />
+        <path d="M7 10l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Tasks</span>
+    </a>
+    <a href="#habits" class="bottom-nav-item" data-nav="habits">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <path d="M15.5 7.5A6 6 0 0 0 5.3 6.2M4.5 12.5a6 6 0 0 0 10.2 1.3" stroke-linecap="round" />
+        <path d="M15.5 4v3.5H12M4.5 16v-3.5H8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span>Habits</span>
+    </a>
+    <a href="#goals" class="bottom-nav-item" data-nav="goals">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" />
+        <circle cx="10" cy="10" r="3.5" />
+        <circle cx="10" cy="10" r="1" fill="currentColor" />
+      </svg>
+      <span>Goals</span>
+    </a>
+    <button type="button" id="btn-open-settings-mobile" class="bottom-nav-item" title="Data &amp; Backup">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+        <circle cx="10" cy="10" r="2.75" />
+        <path d="M10 2.75v1.5M10 15.75v1.5M2.75 10h1.5M15.75 10h1.5" stroke-linecap="round" />
+      </svg>
+      <span>Backup</span>
+    </button>
+  </nav>
+
+  <!-- Task Dialog -->
+  <dialog id="task-dialog" class="modal">
+    <form id="task-form" method="dialog" class="modal-form">
+      <div class="modal-header">
+        <h2 id="task-dialog-title">New task</h2>
+        <button type="button" class="icon-close" data-close-dialog="task-dialog" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="form-body">
+        <label class="field">
+          <span class="field-label">Title</span>
+          <input type="text" id="task-title" required maxlength="200" placeholder="What needs to be done?" autofocus />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Notes</span>
+          <textarea id="task-notes" rows="2" placeholder="Optional context or next step..."></textarea>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Deadline</span>
+          <div class="chip-row" id="task-due-chips">
+            <button type="button" class="chip-btn" data-due-preset="today">Today</button>
+            <button type="button" class="chip-btn" data-due-preset="tomorrow">Tomorrow</button>
+            <button type="button" class="chip-btn" data-due-preset="3days">In 3 days</button>
+            <button type="button" class="chip-btn" data-due-preset="week">This week</button>
+            <button type="button" class="chip-btn" data-due-preset="none">No deadline</button>
+          </div>
+          <div class="date-time-row">
+            <input type="date" id="task-due-date" aria-label="Due date" />
+            <input type="time" id="task-due-time" aria-label="Due time (optional)" />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Priority</span>
+          <div class="segmented" id="task-priority-seg" role="radiogroup" aria-label="Priority">
+            <button type="button" class="seg-btn" data-priority="low">Low</button>
+            <button type="button" class="seg-btn active" data-priority="medium">Medium</button>
+            <button type="button" class="seg-btn" data-priority="high">High</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Long-term goal</span>
+          <select id="task-goal"></select>
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="task-delete-btn" class="btn btn-danger-ghost hidden">Delete</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-ghost" data-close-dialog="task-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="task-save-btn">Save task</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Habit Dialog -->
+  <dialog id="habit-dialog" class="modal">
+    <form id="habit-form" method="dialog" class="modal-form">
+      <div class="modal-header">
+        <h2 id="habit-dialog-title">New habit</h2>
+        <button type="button" class="icon-close" data-close-dialog="habit-dialog" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="form-body">
+        <label class="field">
+          <span class="field-label">Title</span>
+          <input type="text" id="habit-title" required maxlength="200" placeholder="e.g. Read 20 minutes" autofocus />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Notes</span>
+          <textarea id="habit-notes" rows="2" placeholder="Optional cue or details..."></textarea>
+        </label>
+
+        <div class="field">
+          <div class="field-label-row">
+            <span class="field-label">Repeat on</span>
+            <div class="preset-links">
+              <button type="button" class="link-btn" data-days-preset="everyday">Every day</button>
+              <button type="button" class="link-btn" data-days-preset="weekdays">Weekdays</button>
+              <button type="button" class="link-btn" data-days-preset="weekends">Weekends</button>
+            </div>
+          </div>
+          <div class="weekday-picker" id="habit-days-picker" role="group" aria-label="Repeat days">
+            <button type="button" class="day-chip" data-day="0" aria-pressed="false" title="Sunday">S</button>
+            <button type="button" class="day-chip" data-day="1" aria-pressed="false" title="Monday">M</button>
+            <button type="button" class="day-chip" data-day="2" aria-pressed="false" title="Tuesday">T</button>
+            <button type="button" class="day-chip" data-day="3" aria-pressed="false" title="Wednesday">W</button>
+            <button type="button" class="day-chip" data-day="4" aria-pressed="false" title="Thursday">T</button>
+            <button type="button" class="day-chip" data-day="5" aria-pressed="false" title="Friday">F</button>
+            <button type="button" class="day-chip" data-day="6" aria-pressed="false" title="Saturday">S</button>
+          </div>
+          <p id="habit-days-error" class="field-error hidden">Pick at least one day.</p>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Long-term goal</span>
+          <select id="habit-goal"></select>
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="habit-delete-btn" class="btn btn-danger-ghost hidden">Delete</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-ghost" data-close-dialog="habit-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="habit-save-btn">Save habit</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Goal Dialog -->
+  <dialog id="goal-dialog" class="modal">
+    <form id="goal-form" method="dialog" class="modal-form">
+      <div class="modal-header">
+        <h2 id="goal-dialog-title">New goal</h2>
+        <button type="button" class="icon-close" data-close-dialog="goal-dialog" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="form-body">
+        <label class="field">
+          <span class="field-label">Title</span>
+          <input type="text" id="goal-title" required maxlength="200" placeholder="e.g. Ship personal portfolio" autofocus />
+        </label>
+
+        <label class="field">
+          <span class="field-label">Description</span>
+          <textarea id="goal-description" rows="3" placeholder="Why does this goal matter?"></textarea>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Target date (optional)</span>
+          <input type="date" id="goal-target-date" />
+        </label>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="goal-delete-btn" class="btn btn-danger-ghost hidden">Delete</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-ghost" data-close-dialog="goal-dialog">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="goal-save-btn">Save goal</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings / Backup Dialog -->
+  <dialog id="settings-dialog" class="modal">
+    <div class="modal-form">
+      <div class="modal-header">
+        <h2>Data &amp; Backup</h2>
+        <button type="button" class="icon-close" data-close-dialog="settings-dialog" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="form-body">
+        <p class="muted-note">
+          Your tasks, habits, and goals are saved locally in this browser.
+          Export a JSON backup periodically so clearing browser data will never lose your schedule.
+        </p>
+
+        <div class="backup-actions">
+          <button type="button" id="btn-export-json" class="btn btn-primary">Export JSON backup</button>
+          <label class="btn btn-secondary file-btn">
+            Import JSON backup
+            <input type="file" id="input-import-json" accept="application/json,.json" hidden />
+          </label>
+        </div>
+        <p id="settings-feedback" class="field-error hidden"></p>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-ghost" data-close-dialog="settings-dialog">Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast for Undo -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
